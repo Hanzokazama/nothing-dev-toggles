@@ -1,0 +1,46 @@
+plugins { id 'com.android.application' }
+
+// Release signing is optional: put credentials in keystore.properties (git-ignored).
+def ksFile = rootProject.file('keystore.properties')
+def ks = new Properties()
+if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
+android {
+    namespace 'dev.dotwidget'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'dev.dotwidget'
+        minSdk 31          // allowed-network-types API exists from Android 12
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        if (ksFile.exists()) {
+            release {
+                storeFile rootProject.file(ks['storeFile'])
+                storePassword ks['storePassword']
+                keyAlias ks['keyAlias']
+                keyPassword ks['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksFile.exists()) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    def shizuku = '13.1.5'
+    implementation "dev.rikka.shizuku:api:$shizuku"
+    implementation "dev.rikka.shizuku:provider:$shizuku"
+    implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:4.3'
+}

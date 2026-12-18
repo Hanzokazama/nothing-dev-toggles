@@ -1,0 +1,11 @@
+<resources>
+    <!-- Nothing OS light theme (matches your home screen cards) -->
+    <color name="card_bg">#F0F0F0</color>
+    <color name="tile_on_bg">#1B1B1D</color>
+    <color name="tile_off_bg">#E1E1E1</color>
+    <color name="fg_on">#FFFFFF</color>
+    <color name="fg_off">#1B1B1D</color>
+    <color name="sub_on">#9A9A9A</color>
+    <color name="sub_off">#7A7A7A</color>
+    <color name="nt_red">#D71921</color>
+</resources>

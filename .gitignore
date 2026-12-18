@@ -1,0 +1,12 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+# signing secrets — never commit
+*.jks
+*.keystore
+keystore.properties
+# drafts not meant for the repo
+POSTS.md
