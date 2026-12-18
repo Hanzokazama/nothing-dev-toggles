@@ -10,3 +10,4 @@ local.properties
 keystore.properties
 # drafts not meant for the repo
 POSTS.md
+*.apk

@@ -1,7 +1,9 @@
 plugins { id 'com.android.application' }
 
-// Release signing is optional: put credentials in keystore.properties (git-ignored).
+// Release signing is optional. Credentials come from keystore.properties in the project (git-ignored)
+// or ~/devtoggles-keystore.properties, so secrets can live outside the repo entirely.
 def ksFile = rootProject.file('keystore.properties')
+if (!ksFile.exists()) ksFile = new File(System.getProperty('user.home'), 'devtoggles-keystore.properties')
 def ks = new Properties()
 if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
 
@@ -19,7 +21,7 @@ android {
     signingConfigs {
         if (ksFile.exists()) {
             release {
-                storeFile rootProject.file(ks['storeFile'])
+                storeFile file(ks["storeFile"])
                 storePassword ks['storePassword']
                 keyAlias ks['keyAlias']
                 keyPassword ks['keyPassword']
